@@ -1,0 +1,59 @@
+{
+  "users": [
+    { "id": "u1", "name": "Anna Gruber",  "email": "anna@example.com" },
+    { "id": "u2", "name": "Max Mustermann","email": "max@example.com" },
+    { "id": "u3", "name": "Sophie Huber", "email": "sophie@example.com" }
+  ],
+  "participants": [
+    { "id": "p1", "name": "Anna Gruber",   "email": "anna@example.com",   "initials": "AG" },
+    { "id": "p2", "name": "Max Mustermann","email": "max@example.com",    "initials": "MM" },
+    { "id": "p3", "name": "Sophie Huber",  "email": "sophie@example.com", "initials": "SH" },
+    { "id": "p4", "name": "David Schleicher",   "email": "david@example.com",  "initials": "DS" },
+    { "id": "p5", "name": "Maria Fischer", "email": "maria@example.com",  "initials": "MF" }
+  ],
+  "tags": [
+    { "id": "t1", "name": "Party" },
+    { "id": "t2", "name": "Konzert" },
+    { "id": "t3", "name": "Workshop" },
+    { "id": "t4", "name": "Meeting" },
+    { "id": "t5", "name": "Sport" }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "title": "Sommerfest 2025",
+      "date": "2025-07-15",
+      "time": "18:00",
+      "location": "Stadtpark Wien",
+      "description": "Unser jährliches Sommerfest mit Grillen und Musik.",
+      "symbol": "🎉",
+      "status": "planned",
+      "tagIds": ["t1"],
+      "participantIds": ["p1","p2","p3"]
+    },
+    {
+      "id": "e2",
+      "title": "JS Workshop",
+      "date": "2025-06-10",
+      "time": "09:00",
+      "location": "FH Hagenberg, Raum S3",
+      "description": "Einführung in modernes JavaScript und Web Components.",
+      "symbol": "💻",
+      "status": "done",
+      "tagIds": ["t3","t4"],
+      "participantIds": ["p1","p4","p5"]
+    },
+    {
+      "id": "e3",
+      "title": "Konzertabend",
+      "date": "2025-08-22",
+      "time": "20:00",
+      "location": "Brucknerhaus Linz",
+      "description": "Klassisches Konzert mit lokalem Orchester.",
+      "symbol": "🎵",
+      "status": "planned",
+      "tagIds": ["t2"],
+      "participantIds": ["p2","p3"]
+    }
+  ]
+}

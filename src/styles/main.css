@@ -1,0 +1,291 @@
+/* src/styles/main.css
+   -----------------------------------------------------------------------
+   Haupt-CSS Datei.
+   - Tailwind v4 wird hier importiert (kein tailwind.config.js nötig)
+   - Eigene CSS-Variablen (Design-Tokens) für Farben, Fonts
+   - Globale Styles und Utility-Klassen
+   ----------------------------------------------------------------------- */
+
+/* Tailwind v4 Basis-Import */
+@import "tailwindcss";
+
+/* -----------------------------------------------------------------------
+   DESIGN TOKENS – Farben und Fonts als CSS-Variablen
+   So können wir überall konsistente Werte nutzen
+   ----------------------------------------------------------------------- */
+:root {
+  --color-brand:       #6366f1; /* Indigo – Hauptfarbe */
+  --color-brand-light: #818cf8;
+  --color-brand-dark:  #4f46e5;
+  --color-accent:      #f59e0b; /* Amber – Akzentfarbe */
+  --color-success:     #22c55e;
+  --color-danger:      #ef4444;
+  --color-warning:     #f59e0b;
+
+  --color-bg:          #020617; /* slate-950 */
+  --color-surface:     #0f172a; /* slate-900 */
+  --color-surface2:    #1e293b; /* slate-800 */
+  --color-border:      #334155; /* slate-700 */
+
+  --font-display: 'Sora', sans-serif;
+  --font-body:    'Nunito', sans-serif;
+}
+
+/* -----------------------------------------------------------------------
+   BASIS-STYLES
+   ----------------------------------------------------------------------- */
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: #f1f5f9; /* slate-100 */
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* -----------------------------------------------------------------------
+   TAILWIND THEME EXTENSION (v4 Syntax)
+   Hier können wir Tailwind-Klassen mit eigenen Werten erweitern
+   ----------------------------------------------------------------------- */
+@theme {
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --color-brand: #6366f1;
+  --color-brand-light: #818cf8;
+  --color-accent: #f59e0b;
+}
+
+/* -----------------------------------------------------------------------
+   GLOBALE KOMPONENTEN-STYLES
+   Dinge die in mehreren Web Components gleich aussehen sollen
+   ----------------------------------------------------------------------- */
+
+/* Karten / Cards */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 1px var(--color-brand), 0 4px 24px rgba(99,102,241,0.15);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none;
+  outline: none;
+}
+.btn-primary {
+  background-color: var(--color-brand);
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: var(--color-brand-dark);
+}
+.btn-secondary {
+  background-color: var(--color-surface2);
+  color: #cbd5e1;
+  border: 1px solid var(--color-border);
+}
+.btn-secondary:hover {
+  background-color: var(--color-border);
+  color: #fff;
+}
+.btn-danger {
+  background-color: transparent;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+}
+.btn-danger:hover {
+  background-color: var(--color-danger);
+  color: #fff;
+}
+.btn-sm {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+/* Form-Elemente */
+.form-input {
+  width: 100%;
+  background-color: var(--color-surface2);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.875rem;
+  color: #f1f5f9;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+}
+.form-input::placeholder {
+  color: #64748b;
+}
+.form-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+.form-error {
+  color: var(--color-danger);
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
+}
+
+/* Tags / Badges */
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(99,102,241,0.15);
+  color: var(--color-brand-light);
+  border: 1px solid rgba(99,102,241,0.3);
+}
+.tag-badge.removable {
+  cursor: pointer;
+}
+.tag-badge.removable:hover {
+  background-color: rgba(239,68,68,0.15);
+  color: var(--color-danger);
+  border-color: rgba(239,68,68,0.3);
+}
+
+/* Status-Badges */
+.status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.status-planned {
+  background-color: rgba(34,197,94,0.15);
+  color: var(--color-success);
+  border: 1px solid rgba(34,197,94,0.3);
+}
+.status-done {
+  background-color: rgba(100,116,139,0.2);
+  color: #94a3b8;
+  border: 1px solid rgba(100,116,139,0.3);
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.8);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+/* Confirm Dialog */
+.confirm-box {
+  max-width: 380px;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand);
+}
+
+/* Navigation */
+.nav-link {
+  padding: 0.4rem 0.875rem;
+  border-radius: 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+.nav-link:hover, .nav-link.active {
+  background-color: rgba(99,102,241,0.15);
+  color: var(--color-brand-light);
+}
+
+/* Responsive Grid Utilities */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Leere Zustände */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #475569;
+}
+.empty-state svg {
+  margin: 0 auto 1rem;
+  opacity: 0.4;
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 767px) {
+  /* Tablet */
+  .events-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .modal-box {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Mobil */
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+  #app-root {
+    padding: 0.75rem;
+  }
+}
